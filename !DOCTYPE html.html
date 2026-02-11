@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>San Valentino ❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 30px;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+    max-width: 500px;
+    z-index: 10;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 13px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  a.song-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #ff4e50;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  /* Animazione caduta per emoji */
+  @keyframes fall {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="BERNIE E BIANCA.jpg" alt="Noi ❤️" />
+  <h1>Buon San Valentino ❤️</h1>
+  <p>
+    Non sono perfetto, lo ammisi tempo fa ormai,<br />
+    e so che te lo ricordi bene.<br /><br />
+    Ho fatto tanti guai, ti ho fatta dannare,<br /><br />
+    ma una cosa non l'ho sbagliata:<br />
+    <strong>scegliere te</strong><br /><br />
+    E lo farò sempre.
+  </p>
+  <a
+    class="song-link"
+    href="https://www.youtube.com/watch?v=f-Z5MpbCZBY"
+    target="_blank"
+    >Clicca Qui 🎶</a
+  >
+</div>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.textContent = "❤️";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "-50px";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px"; // 20-40 px
+    heart.style.opacity = 0.9;
+    heart.style.pointerEvents = "none";
+    heart.style.userSelect = "none";
+    heart.style.animation = `fall ${Math.random() * 2 + 5}s linear forwards`;
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+  }
+
+  setInterval(createHeart, 100);
+</script>
+</body>
+</html>
